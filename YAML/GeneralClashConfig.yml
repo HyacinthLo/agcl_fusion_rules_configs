@@ -86,56 +86,102 @@ dns:
   listen: 0.0.0.0:10053
   ipv6: true
   default-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-    - "2402:4e00::"
+    - 'tls://223.5.5.5'
+    - 'tls://223.6.6.6'
+    - 'https://223.5.5.5/dns-query'
+    - 'https://223.6.6.6/dns-query'
+    - 'tls://1.12.12.12'
+    - 'tls://120.53.53.53'
+    - 'https://1.12.12.12/dns-query'
+    - 'https://120.53.53.53/dns-query'
     - "2400:3200::1"
+    - "2400:3200:baba::1"
+    - "2402:4e00::"
+    - "2402:4e00:1::"
   nameserver:
     - 'tls://223.5.5.5#DIRECT'
-    - 'tls://119.29.29.29#DIRECT'
+    - 'https://223.5.5.5/dns-query#DIRECT'
+    - 'tls://dns.alidns.com#DIRECT'
     - 'https://dns.alidns.com/dns-query#DIRECT'
+    - 'tls://1.12.12.12#DIRECT'
+    - 'https://1.12.12.12/dns-query#DIRECT'
+    - 'tls://dot.pub#DIRECT'
     - 'https://doh.pub/dns-query#DIRECT'
   fallback:
     - 'https://1.1.1.1/dns-query#🌐 Proxy'
-    - 'https://8.8.8.8/dns-query#🌐 Proxy'
-    - 'https://dns.quad9.net/dns-query#🌐 Proxy'
-    - 'https://dns.opendns.com/dns-query#🌐 Proxy'
     - 'tls://1.1.1.1#🌐 Proxy'
-    - 'tls://8.8.4.4#🌐 Proxy'
+    - 'https://[2606:4700:4700::1111]/dns-query#🌐 Proxy'
+    - 'tls://[2606:4700:4700::1111]#🌐 Proxy'
+    - 'https://8.8.8.8/dns-query#🌐 Proxy'
+    - 'tls://8.8.8.8#🌐 Proxy'
+    - 'https://[2001:4860:4860::8888]/dns-query#🌐 Proxy'
+    - 'tls://[2001:4860:4860::8888]#🌐 Proxy'
+    - 'https://9.9.9.9/dns-query#🌐 Proxy'
+    - 'tls://9.9.9.9#🌐 Proxy'
+    - 'https://[2620:fe::fe]/dns-query#🌐 Proxy'
+    - 'tls://[2620:fe::fe]#🌐 Proxy'
+    - 'https://208.67.222.222/dns-query#🌐 Proxy'
+    - 'tls://208.67.222.222#🌐 Proxy'
+    - 'https://[2620:119:35::35]/dns-query#🌐 Proxy'
+    - 'tls://[2620:119:35::35]#🌐 Proxy'
   proxy-server-nameserver:
     - 'tls://223.5.5.5#DIRECT'
-    - 'tls://119.29.29.29#DIRECT'
+    - 'https://223.5.5.5/dns-query#DIRECT'
+    - 'tls://dns.alidns.com#DIRECT'
     - 'https://dns.alidns.com/dns-query#DIRECT'
+    - 'tls://1.12.12.12#DIRECT'
+    - 'https://1.12.12.12/dns-query#DIRECT'
+    - 'tls://dot.pub#DIRECT'
     - 'https://doh.pub/dns-query#DIRECT'
   proxy-server-nameserver-policy:
     '+.aws-agent.net': udp://127.0.0.1:10053
   direct-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-    - "2402:4e00::"
-    - "2400:3200::1"
+    - 'tls://223.5.5.5'
+    - 'https://223.5.5.5/dns-query'
+    - 'tls://dns.alidns.com'
+    - 'https://dns.alidns.com/dns-query'
+    - 'tls://1.12.12.12'
+    - 'https://1.12.12.12/dns-query'
+    - 'tls://dot.pub'
+    - 'https://doh.pub/dns-query'
   direct-nameserver-follow-policy: false
   nameserver-policy:
     '+.arpa': system
     '+.apt-agent.net':
       - 'tls://223.5.5.5#DIRECT'
-      - 'tls://119.29.29.29#DIRECT'
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'tls://dns.alidns.com#DIRECT'
       - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'tls://1.12.12.12#DIRECT'
+      - 'https://1.12.12.12/dns-query#DIRECT'
+      - 'tls://dot.pub#DIRECT'
       - 'https://doh.pub/dns-query#DIRECT'
     '+.api-huacloud.com':
       - 'tls://223.5.5.5#DIRECT'
-      - 'tls://119.29.29.29#DIRECT'
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'tls://dns.alidns.com#DIRECT'
       - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'tls://1.12.12.12#DIRECT'
+      - 'https://1.12.12.12/dns-query#DIRECT'
+      - 'tls://dot.pub#DIRECT'
       - 'https://doh.pub/dns-query#DIRECT'
     '+.xmancdn.net':
       - 'tls://223.5.5.5#DIRECT'
-      - 'tls://119.29.29.29#DIRECT'
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'tls://dns.alidns.com#DIRECT'
       - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'tls://1.12.12.12#DIRECT'
+      - 'https://1.12.12.12/dns-query#DIRECT'
+      - 'tls://dot.pub#DIRECT'
       - 'https://doh.pub/dns-query#DIRECT'
     'geosite:cn,private':
       - 'tls://223.5.5.5#DIRECT'
-      - 'tls://119.29.29.29#DIRECT'
+      - 'https://223.5.5.5/dns-query#DIRECT'
+      - 'tls://dns.alidns.com#DIRECT'
       - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'tls://1.12.12.12#DIRECT'
+      - 'https://1.12.12.12/dns-query#DIRECT'
+      - 'tls://dot.pub#DIRECT'
       - 'https://doh.pub/dns-query#DIRECT'
   fallback-filter:
     geoip: true
